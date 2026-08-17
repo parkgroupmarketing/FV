@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Get Featured / Update Profile - polished multi-step AJAX forms.
+   ========================================================================== */
+
+.fv-form-page { padding: 50px 0 90px; }
+.fv-form-shell { max-width: 760px; margin: 0 auto; background: var(--fv-white); border: 1px solid var(--fv-line); border-radius: 14px; padding: 40px; box-shadow: var(--fv-shadow); }
+
+.fv-progress { display: flex; gap: 6px; margin-bottom: 30px; }
+.fv-progress-seg { flex: 1; height: 4px; border-radius: 4px; background: var(--fv-line); }
+.fv-progress-seg.is-done { background: var(--fv-red); }
+.fv-progress-seg.is-current { background: var(--fv-charcoal); }
+.fv-step-label { font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--fv-charcoal-soft); font-weight: 700; margin-bottom: 6px; }
+
+.fv-step { display: none; }
+.fv-step.is-active { display: block; animation: fv-step-in .35s ease; }
+@keyframes fv-step-in { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: translateY(0);} }
+
+.fv-field { margin-bottom: 20px; }
+.fv-field label { display: block; font-weight: 700; font-size: 13.5px; margin-bottom: 6px; }
+.fv-field .fv-hint { font-size: 12px; color: var(--fv-charcoal-soft); margin-top: 4px; }
+.fv-field input[type=text], .fv-field input[type=email], .fv-field input[type=tel], .fv-field input[type=url], .fv-field textarea, .fv-field select {
+	width: 100%;
+	padding: 11px 14px;
+	border-radius: 8px;
+	border: 1.5px solid var(--fv-line);
+	font-size: 14.5px;
+	font-family: inherit;
+	background: var(--fv-ivory);
+}
+.fv-field input:focus, .fv-field textarea:focus, .fv-field select:focus { outline: none; border-color: var(--fv-red); }
+.fv-field textarea { min-height: 100px; resize: vertical; }
+.fv-field.has-error input, .fv-field.has-error textarea { border-color: var(--fv-red); }
+.fv-field-error { color: var(--fv-red); font-size: 12px; margin-top: 4px; display: none; }
+.fv-field.has-error .fv-field-error { display: block; }
+
+.fv-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 600px) { .fv-field-row { grid-template-columns: 1fr; } }
+
+.fv-upload-field { border: 1.5px dashed var(--fv-line); border-radius: 10px; padding: 16px; text-align: center; position: relative; }
+.fv-upload-field.is-filled { border-style: solid; border-color: var(--fv-red); }
+.fv-upload-progress { height: 4px; background: var(--fv-line); border-radius: 4px; margin-top: 10px; overflow: hidden; display: none; }
+.fv-upload-progress.is-active { display: block; }
+.fv-upload-progress-bar { height: 100%; background: var(--fv-red); width: 0%; transition: width .2s ease; }
+.fv-upload-filename { font-size: 12.5px; color: var(--fv-charcoal-soft); margin-top: 6px; }
+
+.fv-checkbox-field { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 16px; }
+.fv-checkbox-field input { margin-top: 4px; }
+
+.fv-step-nav { display: flex; justify-content: space-between; margin-top: 30px; }
+
+.fv-confirmation { text-align: center; padding: 30px 10px; }
+.fv-confirmation .fv-check-big { width: 56px; height: 56px; margin: 0 auto 16px; }
+.fv-reference-code { display: inline-block; background: var(--fv-line-soft); padding: 8px 18px; border-radius: 8px; font-weight: 700; letter-spacing: .04em; margin-top: 12px; }
+
+.fv-autosave-note { font-size: 12px; color: var(--fv-charcoal-soft); text-align: right; margin-top: -14px; margin-bottom: 14px; min-height: 14px; }

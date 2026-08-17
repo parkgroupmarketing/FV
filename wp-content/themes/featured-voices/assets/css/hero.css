@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Homepage live filtration engine.
+   Animates the curation process (intake -> screening -> selection), not
+   decoration. Transform/opacity only, GPU-friendly, recycled DOM nodes.
+   ========================================================================== */
+
+.fv-hero-wrap {
+	position: relative;
+	min-height: calc(100vh - 74px);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+
+.fv-hero-caption {
+	text-align: center;
+	padding: 22px 20px 4px;
+	color: var(--fv-charcoal-soft);
+	font-size: 13.5px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	font-weight: 700;
+}
+.fv-hero-caption .fv-dot { color: var(--fv-red); }
+
+.fv-hero {
+	position: relative;
+	flex: 1;
+	min-height: 480px;
+}
+
+/* ---------------- Incoming/screening stream ---------------- */
+.fv-hero-stream { position: absolute; inset: 0; }
+
+.fv-node {
+	position: absolute;
+	top: 0; left: 0;
+	width: 84px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	will-change: transform, opacity;
+	pointer-events: none;
+}
+.fv-node-portrait {
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: #d8d2c7 center/cover no-repeat;
+	filter: grayscale(1) blur(0.3px);
+	opacity: 0.55;
+	border: 2px solid rgba(255,255,255,0.6);
+	box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+.fv-node.is-screened .fv-node-portrait {
+	filter: grayscale(0);
+	opacity: 1;
+	border-color: #fff;
+	box-shadow: 0 8px 18px rgba(31,28,26,0.18);
+}
+.fv-node-silhouette {
+	background: linear-gradient(135deg, #ded7ca, #efe9de);
+}
+
+/* ---------------- Center screening node ---------------- */
+.fv-hero-center {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 120px;
+	height: 120px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.fv-hero-rings span {
+	position: absolute;
+	top: 50%; left: 50%;
+	width: 60px; height: 60px;
+	margin: -30px 0 0 -30px;
+	border-radius: 50%;
+	border: 1.5px solid rgba(165, 34, 44, 0.35);
+	animation: fv-ring 3.6s ease-out infinite;
+	opacity: 0;
+}
+.fv-hero-rings span:nth-child(2) { animation-delay: 1.2s; }
+.fv-hero-rings span:nth-child(3) { animation-delay: 2.4s; }
+@keyframes fv-ring {
+	0% { transform: scale(0.6); opacity: 0.55; }
+	100% { transform: scale(2.6); opacity: 0; }
+}
+.fv-hero-mark {
+	position: relative;
+	width: 46px;
+	height: 62px;
+	color: var(--fv-red);
+	filter: drop-shadow(0 6px 14px rgba(165,34,44,0.25));
+	animation: fv-breathe 4.5s ease-in-out infinite;
+}
+@keyframes fv-breathe {
+	0%, 100% { transform: scale(1); }
+	50% { transform: scale(1.045); }
+}
+.fv-hero-mark.is-active { animation: fv-scan-pulse 0.7s ease-out; }
+@keyframes fv-scan-pulse {
+	0% { filter: drop-shadow(0 0 0 rgba(26,115,232,0)); }
+	40% { filter: drop-shadow(0 0 18px rgba(26,115,232,0.65)); }
+	100% { filter: drop-shadow(0 6px 14px rgba(165,34,44,0.25)); }
+}
+.fv-scan-line {
+	position: absolute;
+	left: -60px; right: -60px;
+	top: 50%;
+	height: 2px;
+	background: linear-gradient(90deg, transparent, rgba(26,115,232,0.55), transparent);
+	opacity: 0;
+	transform: translateY(-40px);
+}
+.fv-scan-line.is-scanning {
+	animation: fv-scan-sweep 0.9s ease-in-out;
+}
+@keyframes fv-scan-sweep {
+	0% { opacity: 0; transform: translateY(-46px); }
+	35% { opacity: 1; }
+	100% { opacity: 0; transform: translateY(46px); }
+}
+
+/* ---------------- Output slots (selected, verified) ---------------- */
+.fv-hero-output {
+	position: absolute;
+	top: 0; right: 0; bottom: 0;
+	width: 40%;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: space-evenly;
+	padding: 40px 5% 40px 0;
+}
+.fv-output-card {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	background: var(--fv-white);
+	border: 1px solid var(--fv-line);
+	border-radius: 999px;
+	padding: 8px 20px 8px 8px;
+	box-shadow: var(--fv-shadow);
+	opacity: 0;
+	transform: translateX(24px) scale(0.94);
+	transition: opacity 0.9s cubic-bezier(.2,.7,.3,1), transform 0.9s cubic-bezier(.2,.7,.3,1);
+	text-decoration: none;
+	max-width: 280px;
+}
+.fv-output-card.is-visible { opacity: 1; transform: translateX(0) scale(1); }
+.fv-output-portrait {
+	width: 48px; height: 48px; border-radius: 50%;
+	background: #eee center/cover no-repeat;
+	flex-shrink: 0;
+	border: 2px solid #fff;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.fv-output-info { min-width: 0; }
+.fv-output-name { font-weight: 700; font-size: 14px; color: var(--fv-charcoal); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fv-output-role {
+	font-size: 12px; color: var(--fv-charcoal-soft);
+	white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+	max-height: 0; opacity: 0; transition: max-height .25s ease, opacity .25s ease;
+}
+.fv-output-card:hover .fv-output-role, .fv-output-card:focus-visible .fv-output-role { max-height: 20px; opacity: 1; }
+.fv-output-check { display: inline-flex; margin-left: 4px; }
+
+@media (max-width: 900px) {
+	.fv-hero { min-height: 620px; }
+	.fv-hero-output { width: 100%; align-items: center; padding: 20px 8%; bottom: 4%; top: auto; height: 46%; }
+	.fv-hero-center { top: 30%; }
+	.fv-output-card { max-width: 220px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fv-hero-mark, .fv-hero-rings span, .fv-scan-line { animation: none !important; }
+	.fv-output-card { transition: opacity 1.2s ease; transform: none !important; }
+}

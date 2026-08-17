@@ -1,0 +1,14 @@
+/*
+Theme Name: Featured Voices
+Theme URI: https://featuredvoices.local
+Author: Featured Voices
+Author URI: https://featuredvoices.local
+Description: Custom Featured Voices public theme - a curated Dubai real estate people intelligence and editorial platform. Signature full-screen live screening homepage, instant AJAX People/Companies discovery, and AJAX Get Featured / Update Profile forms. Pairs with the featured-voices-core plugin for all data and workflow logic.
+Version: 1.0.0
+Requires PHP: 7.4
+Text Domain: featured-voices
+*/
+
+/* Actual styles are compiled into assets/css/main.css and enqueued from functions.php
+   so they can be split into logical files (base, hero, directory, forms) during
+   local development without relying on a build step for the WordPress runtime. */
