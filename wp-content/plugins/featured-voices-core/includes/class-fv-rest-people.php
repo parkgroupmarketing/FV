@@ -120,12 +120,33 @@ class FV_Rest_People {
 
 		$items = array_map( array( $this, 'card_payload' ), $query->posts );
 
+		$used_preview = false;
+		$preview_requested = '1' === $request->get_param( 'preview' ) && FV_Dev_Preview::is_allowed();
+		if ( $preview_requested && 1 === $page ) {
+			$preview_items = FV_Dev_Preview::get_preview_people( 30 );
+			if ( $search ) {
+				$preview_items = array_values(
+					array_filter(
+						$preview_items,
+						function ( $p ) use ( $search ) {
+							return false !== stripos( $p['name'] . ' ' . $p['position'] . ' ' . $p['company'], $search );
+						}
+					)
+				);
+			}
+			if ( $preview_items ) {
+				$items        = array_merge( $items, $preview_items );
+				$used_preview = true;
+			}
+		}
+
 		return rest_ensure_response(
 			array(
 				'items'       => $items,
-				'total'       => (int) $query->found_posts,
+				'total'       => (int) $query->found_posts + ( $used_preview ? count( $preview_items ) : 0 ),
 				'total_pages' => (int) $query->max_num_pages,
 				'page'        => $page,
+				'preview'     => $used_preview,
 			)
 		);
 	}

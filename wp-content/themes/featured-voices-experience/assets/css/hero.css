@@ -1,0 +1,150 @@
+/* ==========================================================================
+   Homepage - the live Featured Voices screening engine.
+   One immersive, full-viewport experience. Real choreography: profiles
+   converge from the field toward the editorial core, are screened, and a
+   small number emerge as sharp, verified, premium cards. Continuous
+   infinite loop, no visible restart.
+   ========================================================================== */
+
+body.fvx-page-home { background: var(--fvx-ivory); }
+
+.fvx-hero {
+	position: relative;
+	height: 100vh;
+	min-height: 620px;
+	overflow: hidden;
+	background:
+		radial-gradient(ellipse at 50% 46%, var(--fvx-paper) 0%, var(--fvx-ivory) 46%, var(--fvx-ivory-deep) 100%);
+}
+
+.fvx-hero-field { position: absolute; inset: 0; }
+
+/* Faint radiating structural lines from the core - data-instrument ambience */
+.fvx-hero-rays { position: absolute; inset: 0; pointer-events: none; }
+.fvx-hero-rays svg { width: 100%; height: 100%; }
+.fvx-hero-rays line { stroke: rgba(23,19,15,0.07); stroke-width: 1; }
+.fvx-hero-rays circle { fill: none; stroke: rgba(23,19,15,0.06); stroke-width: 1; }
+
+/* ---------------- Stat readouts ---------------- */
+.fvx-hero-stat {
+	position: absolute; top: 40px;
+	display: flex; align-items: center; gap: 10px;
+	font-family: var(--fvx-sans);
+}
+.fvx-hero-stat--left { left: clamp(20px, 4vw, 64px); }
+.fvx-hero-stat--right { right: clamp(20px, 4vw, 64px); flex-direction: row-reverse; }
+.fvx-hero-stat-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--fvx-red); }
+.fvx-hero-stat--right .fvx-hero-stat-dot { background: var(--fvx-blue); }
+.fvx-hero-stat-label { display: block; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fvx-charcoal-soft); font-weight: 700; white-space: nowrap; }
+.fvx-hero-stat-value { display: block; margin-top: 4px; font-family: var(--fvx-serif); font-size: 18px; color: var(--fvx-charcoal); font-variant-numeric: tabular-nums; line-height: 1; }
+
+.fvx-hero-caption {
+	position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%);
+	display: flex; gap: 22px; align-items: center;
+	font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fvx-charcoal-soft);
+	font-weight: 600;
+}
+.fvx-hero-caption span { display: inline-flex; align-items: center; gap: 6px; }
+.fvx-hero-caption i { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+.fvx-hero-caption .dot-received { background: var(--fvx-charcoal-soft); }
+.fvx-hero-caption .dot-screening { background: var(--fvx-red); }
+.fvx-hero-caption .dot-verified { background: var(--fvx-blue); }
+
+/* ---------------- Incoming signal nodes ---------------- */
+.fvx-signal {
+	position: absolute; top: 0; left: 0;
+	width: 56px; height: 56px;
+	border-radius: 50%;
+	overflow: hidden;
+	will-change: transform, opacity;
+	pointer-events: none;
+	box-shadow: 0 6px 18px rgba(23,19,15,0.10);
+}
+.fvx-signal img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fvx-signal.is-screened { box-shadow: 0 10px 26px rgba(23,19,15,0.22); }
+
+/* ---------------- Core screening node ---------------- */
+.fvx-hero-core {
+	position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+	width: 180px; height: 180px;
+	display: flex; align-items: center; justify-content: center;
+	pointer-events: none;
+}
+.fvx-core-ring {
+	position: absolute; top: 50%; left: 50%;
+	border-radius: 50%;
+	border: 1px solid rgba(23,19,15,0.16);
+	transform: translate(-50%, -50%);
+}
+.fvx-core-ring--1 { width: 96px; height: 96px; }
+.fvx-core-ring--2 { width: 140px; height: 140px; border-color: rgba(23,19,15,0.1); }
+.fvx-core-pulse {
+	position: absolute; top: 50%; left: 50%; width: 70px; height: 70px;
+	margin: -35px 0 0 -35px; border-radius: 50%;
+	border: 1px solid rgba(179,39,45,0.45);
+	opacity: 0;
+}
+.fvx-core-mark-wrap {
+	position: relative; z-index: 2;
+	width: 52px; height: 70px;
+	display: flex; align-items: center; justify-content: center;
+	filter: drop-shadow(0 10px 20px rgba(179,39,45,0.18));
+}
+.fvx-core-mark-wrap svg { width: 100%; height: 100%; color: var(--fvx-red); }
+.fvx-core-label {
+	position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%);
+	font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--fvx-charcoal-soft);
+	font-weight: 700; white-space: nowrap;
+}
+.fvx-core-scan {
+	position: absolute; left: -80px; right: -80px; top: 50%;
+	height: 1px;
+	background: linear-gradient(90deg, transparent, rgba(47,111,237,0.7), transparent);
+	opacity: 0;
+}
+
+/* ---------------- Output slots ---------------- */
+.fvx-hero-output {
+	position: absolute; top: 0; right: 0; bottom: 0;
+	width: min(38%, 460px);
+	display: flex; flex-direction: column; justify-content: center;
+	gap: clamp(14px, 2.4vw, 26px);
+	padding: 40px clamp(20px, 5vw, 60px) 40px 20px;
+}
+.fvx-output-card {
+	display: flex; align-items: center; gap: 14px;
+	background: var(--fvx-white);
+	border-radius: var(--fvx-radius-md);
+	padding: 10px;
+	box-shadow: var(--fvx-shadow-soft);
+	opacity: 0;
+	text-decoration: none;
+	max-width: 300px;
+}
+.fvx-output-portrait {
+	width: 58px; height: 58px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.fvx-output-portrait img { width: 100%; height: 100%; object-fit: cover; }
+.fvx-output-name { font-family: var(--fvx-serif); font-size: 15px; color: var(--fvx-charcoal); display: flex; align-items: center; gap: 6px; }
+.fvx-output-role { font-size: 11.5px; color: var(--fvx-charcoal-soft); margin-top: 2px; }
+
+/* ---------------- Mobile: vertical funnel (top -> center -> bottom) ---------------- */
+@media (max-width: 900px) {
+	.fvx-hero { min-height: 100svh; }
+	.fvx-hero-output {
+		width: 100%; top: auto; bottom: 6%; height: 38%;
+		flex-direction: row; overflow-x: auto; padding: 0 20px; gap: 14px;
+		justify-content: flex-start;
+	}
+	.fvx-output-card { max-width: 220px; flex-shrink: 0; }
+	.fvx-hero-core { top: 34%; }
+	.fvx-hero-stat { top: 20px; }
+	.fvx-hero-stat-label { font-size: 8.5px; letter-spacing: 0.1em; }
+	.fvx-hero-stat-value { font-size: 15px; }
+	.fvx-hero-caption { bottom: 12px; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 0 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fvx-core-pulse, .fvx-core-scan { display: none; }
+}

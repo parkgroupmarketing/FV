@@ -26,8 +26,9 @@ class FV_Rest_Hero {
 		);
 	}
 
-	public function get_pool() {
+	public function get_pool( WP_REST_Request $request ) {
 		$pool_size = (int) get_option( 'fv_hero_pool_size', 30 );
+		$preview   = '1' === $request->get_param( 'preview' ) && FV_Dev_Preview::is_allowed();
 
 		$people = get_posts(
 			array(
@@ -59,10 +60,20 @@ class FV_Rest_Hero {
 			$people
 		);
 
+		$used_preview = false;
+		if ( $preview && count( $selected ) < $pool_size ) {
+			$preview_items = FV_Dev_Preview::get_preview_hero_items( $pool_size - count( $selected ) );
+			if ( $preview_items ) {
+				$selected     = array_merge( $selected, $preview_items );
+				$used_preview = true;
+			}
+		}
+
 		$response = array(
 			'selected'    => $selected,
 			'total_ready' => count( $selected ),
 			'is_live'     => count( $selected ) > 0,
+			'preview'     => $used_preview,
 		);
 
 		return rest_ensure_response( $response );

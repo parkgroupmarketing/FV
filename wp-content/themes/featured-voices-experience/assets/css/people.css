@@ -1,0 +1,113 @@
+/* ==========================================================================
+   People - an intelligence directory, not a WordPress archive page.
+   ========================================================================== */
+
+.fvx-people-hero { padding: calc(var(--fvx-nav-height) + 64px) 0 40px; }
+.fvx-people-hero h1 {
+	font-size: clamp(56px, 9vw, 128px);
+	letter-spacing: -0.02em;
+	color: var(--fvx-charcoal);
+}
+.fvx-people-hero .fvx-eyebrow { display: block; margin-bottom: 18px; }
+.fvx-people-hero p { max-width: 520px; color: var(--fvx-charcoal-soft); font-size: 15.5px; margin-top: 18px; }
+
+/* ---------------- Visual filter field ---------------- */
+.fvx-filter-field { padding: 30px 0 26px; border-top: 1px solid var(--fvx-line); border-bottom: 1px solid var(--fvx-line); }
+.fvx-filter-row-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; flex-wrap: wrap; margin-bottom: 26px; }
+.fvx-search-field { flex: 1; min-width: 260px; }
+.fvx-search-field label { display: block; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fvx-charcoal-soft); font-weight: 700; margin-bottom: 10px; }
+.fvx-search-field input {
+	width: 100%; border: none; border-bottom: 1.5px solid var(--fvx-charcoal);
+	background: transparent; font-family: var(--fvx-serif); font-size: clamp(20px, 3vw, 30px);
+	padding: 6px 0; color: var(--fvx-charcoal);
+}
+.fvx-search-field input::placeholder { color: rgba(23,19,15,0.32); }
+.fvx-search-field input:focus { outline: none; border-color: var(--fvx-red); }
+
+.fvx-sort-field { display: flex; flex-direction: column; align-items: flex-end; }
+.fvx-sort-field label { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fvx-charcoal-soft); font-weight: 700; margin-bottom: 10px; }
+.fvx-sort-field select { border: none; background: transparent; font-family: var(--fvx-serif); font-size: 18px; color: var(--fvx-charcoal); cursor: pointer; }
+
+.fvx-tabs { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.fvx-tab {
+	background: none; border: none; cursor: pointer; padding: 6px 0;
+	font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+	color: var(--fvx-charcoal-soft); position: relative; white-space: nowrap;
+}
+.fvx-tab::after { content: ''; position: absolute; left: 0; right: 100%; bottom: 0; height: 2px; background: var(--fvx-red); transition: right .3s var(--fvx-ease); }
+.fvx-tab:hover { color: var(--fvx-charcoal); }
+.fvx-tab.is-active { color: var(--fvx-charcoal); }
+.fvx-tab.is-active::after { right: 0; }
+
+/* ---------------- Result meta ---------------- */
+.fvx-result-meta { padding: 22px 0 6px; font-size: 12px; color: var(--fvx-charcoal-soft); letter-spacing: 0.04em; }
+
+/* ---------------- Grid ---------------- */
+.fvx-people-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 34px 26px;
+	padding: 20px 0 90px;
+}
+
+.fvx-person-card {
+	display: block; text-decoration: none; color: inherit;
+	will-change: transform, opacity;
+}
+.fvx-person-portrait {
+	position: relative;
+	aspect-ratio: 4 / 5;
+	border-radius: var(--fvx-radius-md);
+	overflow: hidden;
+	background: var(--fvx-ivory-deep);
+}
+.fvx-person-portrait img {
+	width: 100%; height: 100%; object-fit: cover;
+	transition: transform .7s var(--fvx-ease);
+}
+.fvx-person-card:hover .fvx-person-portrait img { transform: scale(1.06); }
+
+.fvx-person-overlay {
+	position: absolute; inset: 0;
+	background: linear-gradient(180deg, rgba(11,10,8,0) 40%, rgba(11,10,8,0.72) 100%);
+	display: flex; align-items: flex-end; padding: 18px;
+	opacity: 0; transition: opacity .4s var(--fvx-ease-soft);
+}
+.fvx-person-card:hover .fvx-person-overlay { opacity: 1; }
+.fvx-view-profile {
+	color: #fff; font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+	display: flex; align-items: center; gap: 8px;
+	transform: translateY(8px); transition: transform .4s var(--fvx-ease-soft);
+}
+.fvx-person-card:hover .fvx-view-profile { transform: translateY(0); }
+.fvx-view-profile::after { content: ''; width: 16px; height: 1px; background: var(--fvx-red); }
+
+.fvx-person-verified {
+	position: absolute; top: 12px; right: 12px;
+	background: #fff; border-radius: 50%; padding: 4px;
+	box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+}
+
+.fvx-person-meta { padding: 14px 2px 0; transition: transform .35s var(--fvx-ease-soft); }
+.fvx-person-card:hover .fvx-person-meta { transform: translateX(4px); }
+.fvx-person-name { font-family: var(--fvx-serif); font-size: 19px; color: var(--fvx-charcoal); margin-bottom: 3px; }
+.fvx-person-role { font-size: 12.5px; color: var(--fvx-charcoal-soft); }
+.fvx-person-tags { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+.fvx-person-tag { font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fvx-charcoal-soft); background: var(--fvx-ivory-deep); padding: 3px 8px; border-radius: 999px; }
+.fvx-preview-flag { color: var(--fvx-red); font-size: 9px; letter-spacing: 0.1em; font-weight: 800; }
+
+.fvx-empty-state { grid-column: 1 / -1; text-align: center; padding: 90px 20px; color: var(--fvx-charcoal-soft); }
+.fvx-empty-state h3 { font-size: 24px; margin-bottom: 10px; }
+
+/* ---------------- Pagination ---------------- */
+.fvx-pagination { display: flex; justify-content: center; gap: 10px; padding-bottom: 100px; }
+.fvx-pagination button {
+	width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--fvx-line);
+	background: var(--fvx-white); font-weight: 700; font-size: 13px; cursor: pointer;
+}
+.fvx-pagination button.is-active { background: var(--fvx-charcoal); color: #fff; border-color: var(--fvx-charcoal); }
+
+@media (max-width: 640px) {
+	.fvx-sort-field { align-items: flex-start; }
+	.fvx-filter-row-top { flex-direction: column; align-items: stretch; }
+}

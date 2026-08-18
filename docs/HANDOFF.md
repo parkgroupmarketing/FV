@@ -1,5 +1,26 @@
 # Featured Voices - Local Build Handoff
 
+## Theme status (as of the v2 frontend redesign)
+
+The public theme was rebuilt from scratch as **`featured-voices-experience`**
+(the active theme) per the v2 art-direction brief. The original first-pass
+theme is preserved, deactivated, as **`featured-voices-legacy`** for
+reference/backup only - do not activate it in production.
+
+`featured-voices-core` (the plugin - data model, submissions, AI pipeline,
+approval workflow, REST API) was **not** rearchitected; it received only two
+small, additive endpoints/params (documented in section 8 below) so the new
+frontend could preview not-yet-published seed content in Development Mode.
+The hard publishing rule (only Approve & Publish makes anything public) is
+unchanged.
+
+Build order agreed with the client: **Home, People, and an individual
+Profile page were redesigned and approved first.** Companies, Get Featured
+and Update Profile still use the previous (`featured-voices-legacy`) visual
+treatment for now - their pages still work (same AJAX backend), they just
+haven't been through the new visual pass yet. See section 9 below.
+
+
 Status: **local development build**, not deployed to production. Production
 DNS must not be pointed at this build until the full
 submit -> AI -> approval -> publish workflow has been tested end to end
@@ -266,3 +287,98 @@ No production credentials are hardcoded anywhere in the codebase.
 8. Run `wp fv seed` (or click "Run seed import" under **Featured Voices >
    Automation**) to (re-)import the Profile & Article Master content as
    Draft submissions for review.
+
+## 8. Frontend v2: Development Mode preview endpoints (additive backend change)
+
+To let the new frontend be art-directed against real-looking content before
+anything is formally Approved & Published, two existing endpoints gained an
+optional `?preview=1` parameter, implemented in the new
+`FV_Dev_Preview` class (`includes/class-fv-dev-preview.php`):
+
+* `GET /wp-json/fv/v1/hero-pool?preview=1`
+* `GET /wp-json/fv/v1/people?preview=1`
+
+When `preview=1` is passed **and** the site is not flagged
+`WP_ENVIRONMENT_TYPE=production`, these endpoints supplement the normal
+published results with read-only, clearly-flagged (`"preview": true`)
+projections of `fv_submission` records that are not yet published (e.g. the
+seeded Profile & Article Master content awaiting Final Approval). This is
+purely additive:
+
+* It never changes a Submission's status or touches the publish pipeline.
+* Without the query param (i.e. everything a normal visitor loads), behavior
+  is byte-for-byte identical to before.
+* On a production environment it is a no-op regardless of the query param.
+
+The theme only sends `preview=1` when `FVX.devMode` is true, which itself
+only turns on when the environment isn't production **and** the page was
+loaded with `?fv_preview=1` (see `fvx_is_dev_mode()` in
+`featured-voices-experience/functions.php`) - so preview content never
+appears by default even in development.
+
+## 9. Frontend v2: what's redesigned vs. still pending
+
+| Screen | Status |
+|---|---|
+| Homepage | Rebuilt - live screening engine (see section 10) |
+| People directory | Rebuilt - editorial intelligence interface |
+| Person profile | Rebuilt - premium interactive editorial page |
+| Companies directory/detail | **Not yet redesigned** - serving `featured-voices-legacy` markup/CSS under the new theme's header/footer, per the agreed build order |
+| Get Featured | **Not yet redesigned** - same legacy treatment; backend workflow unchanged |
+| Update Profile | **Not yet redesigned** - same legacy treatment; backend workflow unchanged |
+| Article/story detail | **Not yet redesigned** - same legacy treatment |
+
+These "not yet redesigned" templates were intentionally copied byte-for-byte
+from `featured-voices-legacy` into `featured-voices-experience` (see
+`page-get-featured.php`, `page-update-profile.php`, `archive-fv_company.php`,
+`single-fv_company.php`, `single-fv_article.php`,
+`template-parts/card-company.php`) so every route keeps working end to end
+while only Home/People/Profile get the new visual treatment. Their legacy
+CSS/JS is loaded directly from the `featured-voices-legacy` theme folder by
+`fvx_enqueue_legacy_carryover_assets()` in `functions.php` - remove that
+bridge once those routes get their own redesign pass.
+
+## 10. Frontend v2: the homepage screening engine, in brief
+
+* Real choreography via GSAP (`assets/js/hero-experience.js`): each incoming
+  "signal" node follows an individually-timed, multi-waypoint curve toward
+  the central bookmark mark (no CSS-orbit, no MotionPath/Bezier plugin
+  dependency - hand-chained eased tweens). ~16 recycled DOM nodes on
+  desktop, ~9 on mobile, fewer with `prefers-reduced-motion`.
+* A random ~24% of arriving signals "graduate": the core plays a scan/pulse
+  animation (`profileScreen`), a verification chime plays, and the profile
+  fills one of 3-5 output slots (`profileVerify`), which have independent
+  dwell timers so they don't read as a static permanent row.
+* Output data comes from the existing `/fv/v1/hero-pool` endpoint (real
+  published, homepage-eligible profiles) with `?preview=1` support (see
+  section 8) and a last-resort hardcoded fallback list of real, already-
+  published Featured Voices names (never generic placeholder names) if the
+  REST call fails outright.
+* Placeholder "portraits" (`fvx_placeholder_portrait_uri()` in
+  `inc/template-helpers.php`, mirrored in JS) are generated SVG bust
+  silhouettes on a warm tonal gradient - never flat grey circles - and are
+  automatically replaced once a real portrait is uploaded via
+  `set_post_thumbnail()`.
+* Sound (`assets/js/audio-experience.js`) is entirely synthesized (no audio
+  files): a very low-volume ambient pad plus short accent sounds for
+  incoming/approach/screening/verified/selected/filter events. No visible
+  control; arms on page load and activates silently on first interaction.
+* Mobile reflows the same engine top-to-bottom (signals enter from the top,
+  converge toward a point ~1/3 down the screen, output cards appear in a
+  horizontally-scrollable row near the bottom) rather than shrinking the
+  desktop layout.
+
+### Known non-blocking notes for this pass
+
+* The official Featured Voices logo binary asset was not available in this
+  environment; `inc/logo.php` builds a faithful HTML/CSS+SVG reconstruction
+  of the lockup instead. Drop real exported files into
+  `featured-voices-experience/assets/images/` as `logo-mark.svg`,
+  `logo-lockup-light.svg`, `logo-lockup-dark.svg` and they will be used
+  automatically (see the comment at the top of `inc/logo.php`).
+* `esc_url()` strips `data:` URIs by default (not on WordPress' allowed
+  protocol list) - this silently blanked every placeholder portrait until
+  fixed. Any future template printing a portrait `src` must use the new
+  `fvx_portrait_src()` helper (`inc/template-helpers.php`), not `esc_url()`
+  directly, since portraits can be either a real uploaded URL or a
+  generated `data:image/svg+xml;base64,...` placeholder.

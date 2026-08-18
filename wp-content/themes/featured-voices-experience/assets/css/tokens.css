@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Featured Voices Experience - design tokens
+   80% warm neutral / 15% white / 5% black+red+detail. Blue only for the
+   verification check. No large colored backgrounds.
+   ========================================================================== */
+
+:root {
+	/* Warm neutral system */
+	--fvx-ivory:        #F4EFE6;
+	--fvx-ivory-deep:    #ECE4D6;
+	--fvx-paper:         #FBF9F5;
+	--fvx-white:         #FFFFFF;
+
+	/* Ink */
+	--fvx-charcoal:      #17130F;
+	--fvx-charcoal-soft: #4B443C;
+	--fvx-black:         #0B0A08;
+
+	/* Accent */
+	--fvx-red:           #B3272D;
+	--fvx-red-deep:      #7E1B20;
+	--fvx-blue:          #2F6FED;
+
+	/* Lines / surfaces */
+	--fvx-line:          rgba(23, 19, 15, 0.12);
+	--fvx-line-soft:     rgba(23, 19, 15, 0.07);
+	--fvx-shadow-soft:   0 20px 60px rgba(23, 19, 15, 0.10);
+	--fvx-shadow-strong: 0 30px 90px rgba(23, 19, 15, 0.20);
+
+	/* Type */
+	--fvx-serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+	--fvx-sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+	--fvx-tracking-label: 0.16em;
+
+	/* Layout */
+	--fvx-max: 1400px;
+	--fvx-nav-height: 84px;
+	--fvx-radius-lg: 22px;
+	--fvx-radius-md: 14px;
+	--fvx-radius-sm: 8px;
+
+	/* Motion */
+	--fvx-ease: cubic-bezier(.22, 1, .36, 1);
+	--fvx-ease-soft: cubic-bezier(.4, 0, .2, 1);
+}
