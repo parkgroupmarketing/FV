@@ -49,6 +49,14 @@ No production credentials are hardcoded anywhere in the codebase.
 * Run `bash bin/setup.sh` to reproduce the entire local build from scratch
   (downloads WP core, creates the DB, installs WordPress, activates the
   plugin/theme, imports the seed content). It is idempotent.
+* `.cursor/environment.json` includes a `start` hook that (re)starts MariaDB
+  and Apache on every Cloud Agent boot/resume. This container has no
+  systemd/persistent init managing those services, so if the VM is ever
+  restarted without this hook, both services stay down until something
+  restarts them - if the local site ever looks unstyled/broken (e.g. a
+  giant unstyled logo mark instead of the normal layout), that almost
+  always means Apache/MariaDB simply aren't running; run
+  `sudo service mariadb start && sudo service apache2 start` to recover.
 * For local serving, **use Apache with mod_php + mod_rewrite** (or PHP-FPM),
   not `wp server` (the PHP built-in server processes one request at a time
   and real browsers loading many CSS/JS files in parallel will see
