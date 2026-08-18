@@ -1,0 +1,12 @@
+/*
+Theme Name: Featured Voices Experience
+Theme URI: https://featuredvoices.local
+Author: Featured Voices
+Author URI: https://featuredvoices.local
+Description: The production Featured Voices public experience - a premium digital intelligence product for Dubai real estate, not a conventional WordPress theme. Built on top of the featured-voices-core plugin (data model, submissions, AI pipeline, approval workflow, REST API), which is untouched by this theme. GSAP-driven motion system, a live editorial screening engine on the homepage, and an intelligence-grade People directory and profile experience.
+Version: 1.0.0
+Requires PHP: 7.4
+Text Domain: featured-voices-experience
+*/
+
+/* Real styles live in assets/css/*.css, enqueued from functions.php. */

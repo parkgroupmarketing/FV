@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Person / Company / Article detail pages - permanent recognition pages,
+   not CVs. Strongest achievement + editorial story first.
+   ========================================================================== */
+
+.fv-profile-hero {
+	padding: 56px 0 40px;
+	border-bottom: 1px solid var(--fv-line);
+}
+.fv-profile-hero-inner { display: flex; gap: 32px; align-items: center; flex-wrap: wrap; }
+.fv-profile-portrait {
+	width: 156px; height: 156px; border-radius: 50%;
+	background: var(--fv-line-soft) center/cover no-repeat;
+	flex-shrink: 0;
+	border: 4px solid #fff;
+	box-shadow: var(--fv-shadow);
+}
+.fv-profile-identity { flex: 1; min-width: 260px; }
+.fv-profile-identity h1 { font-size: 36px; margin-bottom: 6px; }
+.fv-profile-role { font-size: 16px; color: var(--fv-charcoal-soft); margin-bottom: 10px; }
+.fv-profile-role a { color: var(--fv-charcoal-soft); font-weight: 600; }
+.fv-profile-meta-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.fv-profile-headline {
+	font-family: var(--fv-font-display);
+	font-size: 22px;
+	margin: 18px 0 0;
+	color: var(--fv-charcoal);
+	border-left: 3px solid var(--fv-red);
+	padding-left: 14px;
+}
+.fv-profile-social { display: flex; gap: 10px; margin-top: 14px; }
+.fv-profile-social a {
+	border: 1.5px solid var(--fv-line);
+	border-radius: 999px;
+	padding: 6px 14px;
+	font-size: 12.5px;
+	font-weight: 700;
+	text-decoration: none;
+	color: var(--fv-charcoal-soft);
+}
+.fv-profile-social a:hover { border-color: var(--fv-charcoal); color: var(--fv-charcoal); }
+
+.fv-profile-body { padding: 44px 0; display: grid; grid-template-columns: 2.1fr 1fr; gap: 40px; align-items: start; }
+.fv-profile-article h2 { font-size: 22px; margin-top: 40px; }
+.fv-profile-article h2:first-child { margin-top: 0; }
+.fv-profile-article p { color: var(--fv-charcoal-soft); }
+.fv-profile-quote { border-left: 3px solid var(--fv-red); padding-left: 18px; margin: 20px 0; font-family: var(--fv-font-display); font-size: 19px; font-style: italic; color: var(--fv-charcoal); }
+.fv-timeline { list-style: none; padding: 0; margin: 0; }
+.fv-timeline li { padding: 10px 0 10px 22px; border-left: 2px solid var(--fv-line); position: relative; }
+.fv-timeline li::before { content: ''; position: absolute; left: -5px; top: 16px; width: 8px; height: 8px; border-radius: 50%; background: var(--fv-red); }
+.fv-achievement-list { list-style: none; padding: 0; margin: 0; }
+.fv-achievement-list li { padding: 10px 0; border-bottom: 1px solid var(--fv-line-soft); font-size: 14.5px; }
+
+.fv-sidebar-card { background: var(--fv-white); border: 1px solid var(--fv-line); border-radius: var(--fv-radius); padding: 20px; margin-bottom: 18px; }
+.fv-sidebar-card h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--fv-charcoal-soft); margin-bottom: 12px; }
+.fv-sidebar-card .fv-card-tag { margin: 3px 4px 3px 0; }
+
+.fv-related-list { list-style: none; padding: 0; margin: 0; }
+.fv-related-list li { padding: 8px 0; border-bottom: 1px solid var(--fv-line-soft); font-size: 13.5px; }
+.fv-related-list a { text-decoration: none; font-weight: 600; }
+
+.fv-cta-row { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+	.fv-profile-body { grid-template-columns: 1fr; }
+	.fv-profile-hero-inner { flex-direction: column; text-align: center; }
+	.fv-profile-headline { border-left: none; border-top: 3px solid var(--fv-red); padding-left: 0; padding-top: 12px; }
+}

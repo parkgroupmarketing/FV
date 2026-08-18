@@ -1,0 +1,119 @@
+/* ==========================================================================
+   People / Companies discovery portals - instant filtering directory UI.
+   ========================================================================== */
+
+.fv-directory { padding: 40px 0 80px; }
+
+.fv-directory-head { text-align: center; max-width: 720px; margin: 0 auto 34px; }
+.fv-directory-head h1 { font-size: 32px; }
+.fv-directory-head p { color: var(--fv-charcoal-soft); }
+
+.fv-filter-bar {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	background: var(--fv-white);
+	border: 1px solid var(--fv-line);
+	border-radius: var(--fv-radius);
+	padding: 18px 20px;
+	margin-bottom: 24px;
+}
+.fv-filter-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.fv-filter-search { flex: 1; min-width: 220px; position: relative; }
+.fv-filter-search input {
+	width: 100%;
+	padding: 11px 16px;
+	border-radius: 999px;
+	border: 1.5px solid var(--fv-line);
+	font-size: 14.5px;
+	background: var(--fv-ivory);
+}
+.fv-filter-search input:focus { border-color: var(--fv-red); outline: none; }
+
+.fv-chip-btn {
+	border: 1.5px solid var(--fv-line);
+	background: var(--fv-white);
+	color: var(--fv-charcoal-soft);
+	padding: 7px 14px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all .15s ease;
+	white-space: nowrap;
+}
+.fv-chip-btn:hover { border-color: var(--fv-charcoal); color: var(--fv-charcoal); }
+.fv-chip-btn.is-active { background: var(--fv-charcoal); border-color: var(--fv-charcoal); color: #fff; }
+.fv-chip-btn.is-active.fv-chip-verified { background: var(--fv-blue); border-color: var(--fv-blue); }
+
+.fv-filter-select {
+	padding: 9px 14px;
+	border-radius: 999px;
+	border: 1.5px solid var(--fv-line);
+	background: var(--fv-white);
+	font-size: 13.5px;
+	color: var(--fv-charcoal);
+}
+
+.fv-result-meta {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	color: var(--fv-charcoal-soft);
+	font-size: 13px;
+	margin-bottom: 16px;
+	min-height: 18px;
+}
+.fv-result-meta.is-loading { opacity: 0.55; }
+
+.fv-grid-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 20px;
+	transition: opacity .2s ease;
+}
+.fv-grid-cards.is-loading { opacity: 0.5; }
+
+.fv-card-person, .fv-card-company {
+	background: var(--fv-white);
+	border: 1px solid var(--fv-line);
+	border-radius: var(--fv-radius);
+	padding: 20px;
+	text-decoration: none;
+	color: inherit;
+	display: block;
+	transition: transform .18s ease, box-shadow .18s ease;
+}
+.fv-card-person:hover, .fv-card-company:hover { transform: translateY(-3px); box-shadow: var(--fv-shadow); }
+
+.fv-card-top { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+.fv-card-portrait {
+	width: 60px; height: 60px; border-radius: 50%;
+	background: var(--fv-line-soft) center/cover no-repeat;
+	flex-shrink: 0;
+}
+.fv-card-logo {
+	width: 60px; height: 60px; border-radius: 12px;
+	background: var(--fv-line-soft) center/contain no-repeat;
+	flex-shrink: 0;
+}
+.fv-card-name { font-family: var(--fv-font-display); font-size: 17px; margin: 0 0 2px; }
+.fv-card-role { font-size: 13px; color: var(--fv-charcoal-soft); }
+.fv-card-summary { font-size: 13.5px; color: var(--fv-charcoal-soft); margin: 10px 0; line-height: 1.5; }
+.fv-card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.fv-card-tag { font-size: 11px; background: var(--fv-line-soft); color: var(--fv-charcoal-soft); padding: 3px 9px; border-radius: 999px; }
+
+.fv-empty-state { text-align: center; padding: 60px 20px; color: var(--fv-charcoal-soft); }
+
+.fv-pagination { display: flex; justify-content: center; gap: 8px; margin-top: 32px; }
+.fv-pagination button {
+	border: 1.5px solid var(--fv-line);
+	background: var(--fv-white);
+	padding: 8px 14px;
+	border-radius: 8px;
+	cursor: pointer;
+	font-weight: 600;
+	font-size: 13.5px;
+}
+.fv-pagination button.is-active { background: var(--fv-charcoal); color: #fff; border-color: var(--fv-charcoal); }
+.fv-pagination button[disabled] { opacity: 0.4; cursor: not-allowed; }

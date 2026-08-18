@@ -1,0 +1,22 @@
+# WordPress core (downloaded by bin/setup.sh, not committed)
+/wordpress/
+
+# WP content that is generated/runtime, not part of the custom build
+/wp-content/uploads/
+/wp-content/upgrade/
+/wp-content/cache/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS/editor
+.DS_Store
+*.swp
+
+# Env
+.env
+.env.local
+
+# Logs
+*.log
